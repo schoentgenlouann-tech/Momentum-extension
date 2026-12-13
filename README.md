@@ -6,9 +6,9 @@ Stillpoint replaces Chrome's New Tab page with a quiet, local-first space for ch
 
 ## Screenshot
 
-![Stillpoint interface preview](assets/default-background.jpg)
+![Screenshot of the Stillpoint new-tab dashboard](docs/stillpoint-preview.png)
 
-The preview shows the calm, full-page dashboard layout with the clock, local weather controls, daily intention, task list, and quote area.
+This screenshot shows the running interface, including its clock, weather controls, daily intention, task list, and quote area.
 
 ## Data collection
 
