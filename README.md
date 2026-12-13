@@ -4,6 +4,12 @@
 
 Stillpoint replaces Chrome's New Tab page with a quiet, local-first space for checking the time, choosing a daily priority, managing a short task list, and finding inspiration. It also offers a curated photo library and optional local weather.
 
+## Screenshot
+
+![Stillpoint interface preview](assets/default-background.jpg)
+
+The preview shows the calm, full-page dashboard layout with the clock, local weather controls, daily intention, task list, and quote area.
+
 ## Data collection
 
 - The clock and date use the device's local time; they are not sent elsewhere.
@@ -45,6 +51,8 @@ See [PM-doc.md](PM-doc.md) for product decisions, scope, and acceptance criteria
 - Keeping daily state aligned with the user's local calendar means using a local date key rather than relying on a UTC date.
 - Re-rendering a task list can interrupt keyboard navigation, so reordering restores focus and announces the new position.
 - User-selected images can be large; resizing and compression help limit local storage use.
+- During testing, I found that rebuilding the task list after a reorder removed the keyboard user's active button. I fixed this by passing the moved task and its intended action back into `renderTasks`, then restoring focus to the matching remaining control and changing the target when that control reached the end of the list.
+- I initially had to account for the same personal state behaving differently inside the extension and in the browser fallback used for local preview. Implementing both Chrome storage and `localStorage` through the same `getStoredValues`, `setStoredValues`, and `removeStoredValue` functions kept those environments consistent.
 
 ## Limitations and assistance
 
