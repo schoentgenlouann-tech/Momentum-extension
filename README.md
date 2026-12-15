@@ -48,11 +48,18 @@ See [PM-doc.md](PM-doc.md) for product decisions, scope, and acceptance criteria
 
 ## Learning
 
-- Keeping daily state aligned with the user's local calendar means using a local date key rather than relying on a UTC date.
-- Re-rendering a task list can interrupt keyboard navigation, so reordering restores focus and announces the new position.
-- User-selected images can be large; resizing and compression help limit local storage use.
-- During testing, I found that rebuilding the task list after a reorder removed the keyboard user's active button. I fixed this by passing the moved task and its intended action back into `renderTasks`, then restoring focus to the matching remaining control and changing the target when that control reached the end of the list.
-- I initially had to account for the same personal state behaving differently inside the extension and in the browser fallback used for local preview. Implementing both Chrome storage and `localStorage` through the same `getStoredValues`, `setStoredValues`, and `removeStoredValue` functions kept those environments consistent.
+- I learned what a Chrome extension actually is: a small piece of software that uses familiar web technologies, but is loaded and managed by the browser. This project uses HTML for the page structure, CSS for the visual design, and JavaScript for the behavior.
+- I learned how to install an unpacked extension by opening `chrome://extensions`, turning on Developer mode, selecting Load unpacked, and choosing this project folder. I also learned how to activate or deactivate it with the switch on its extension tile, open it as the New Tab page, and reload it after making changes.
+- I learned that I could use Chrome's puzzle-piece Extensions menu to open and manage extensions, and that turning an extension off does not delete it or its files. It simply stops that extension from running until I turn it on again.
+- I learned that building a feature is not only about making something look correct. It is also about deciding how it should behave, what should happen when it fails, and what the user should see afterward.
+- I learned to keep the user's information in browser storage instead of sending it to a server. Tasks, intentions, quotes, and the chosen background are therefore kept on the user's own browser.
+- I learned that a browser extension can have two different storage contexts. When the page is previewed normally, it uses `localStorage`; in the installed extension, it uses Chrome extension storage. I created shared storage functions so the rest of the code could work in the same way in both places.
+- I learned that the calendar date should come from the user's local time, not simply from a UTC date. This matters for the daily intention, because it should reset according to the user's own calendar day.
+- I learned how to inspect and test a page in the browser, including checking the console, trying interactions, and repeating a flow after a change. Some problems only became visible once I used the page as a real user.
+- During testing, I found that rebuilding the task list after a reorder could remove the keyboard user's active button. I fixed this by passing the moved task and its intended action back into `renderTasks`, then restoring focus to the matching control and moving it to a nearby control when the original option reached the end of the list.
+- I learned that changes to an image or a task can affect browser storage limits. Resizing and compressing uploaded images helped keep my own background choices from taking up unnecessary storage.
+- I learned about basic accessibility while working on this project. Clear labels, visible focus, keyboard controls, status announcements, and reduced-motion support make the project more usable for people who do not interact with it in the same way that I do.
+- I learned that AI tools can help explain unfamiliar code and suggest possible fixes, but I still need to read the result, test it, and decide whether it is appropriate for the project. GitHub Copilot was helpful in VS Code, especially while reviewing issues and changing code.
 
 ## Limitations and assistance
 
